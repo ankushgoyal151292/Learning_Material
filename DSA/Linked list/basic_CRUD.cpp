@@ -84,7 +84,7 @@ class Solution {
     }
 
      // TC - O(n)
-    Node* removeLastNode(Node* head, int k) {
+    Node* removeKNode(Node* head, int k) {
       Node *temp = head;
       if(!head) return head;
       if(k == 1){
