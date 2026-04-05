@@ -20,6 +20,18 @@ class Solution {
             return head;
         }
 
+  // TC - O(n)
+      Node *insertAtEnd(Node *head, int x) {
+        Node *temp = head;
+        if(!temp) return temp;
+        while(temp->next != nullptr){
+            temp = temp->next;
+        }
+        Node *newNode = new Node(x);
+        temp->next = newNode;
+        return head;
+    }
+
       //TC - O(n)
       vector<int> printList(Node *head) {
        Node *temp = head;
