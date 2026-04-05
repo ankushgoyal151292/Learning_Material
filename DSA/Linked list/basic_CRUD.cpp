@@ -32,6 +32,28 @@ class Solution {
         return head;
     }
 
+    // TC- O(n)
+    Node *insertPos(Node *head, int pos, int val) {
+        int count = 1;
+        Node *newNode = new Node(val);
+        Node *temp = head;
+        if(pos == 1){
+            newNode->next = temp;
+            head = newNode;
+            return head;
+        }
+        if(pos < 1) return head;
+        while(temp && temp->next != nullptr && count < (pos - 1)){
+            temp = temp->next;
+            count++;
+            
+        }
+        newNode->next = temp->next;
+        temp->next = newNode;
+        
+        return head;
+    }
+
       //TC - O(n)
       vector<int> printList(Node *head) {
        Node *temp = head;
