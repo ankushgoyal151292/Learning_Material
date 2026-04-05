@@ -64,4 +64,22 @@ class Solution {
         }    
        return ans; 
     }
+
+    // TC - O(n)
+    Node* removeLastNode(Node* head) {
+        Node *temp = head;
+        if(!head) return head;
+        if(!head->next){
+            delete head;
+            head = nullptr;
+            return head;
+        }
+        while(temp->next->next != nullptr){
+            temp = temp->next;
+        }
+        delete temp->next;
+        temp->next = nullptr;
+        return head;
+        
+    }
 };
