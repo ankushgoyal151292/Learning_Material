@@ -37,4 +37,47 @@ class Solution {
         tail = newNode;
         return head;
     }
+
+    // User function Template for C++
+class Solution {
+  public:
+    Node* insertNodeAtPos(Node* head, int pos, int x) {
+        Node *tail = head;
+        int count = 1;
+        Node *newNode = new Node(x);
+        newNode->next = nullptr;
+        if(!tail) {
+             if(pos != 1){
+                 return tail;
+             }
+             tail = newNode;
+             tail->next = newNode;
+             return tail;
+        }
+        Node *curr = tail->next;
+        if(pos == 0){
+            Node *temp = tail;
+            while(temp->next != head){
+                temp = temp->next;
+            }
+            newNode->next = head;
+            tail->next = newNode;
+            head = newNode;
+            return head;
+        }
+        
+        while(curr->next != head){
+            if(count == pos){
+                tail->next = newNode;
+                newNode->next = curr;
+                curr = newNode;
+                break;
+            }
+            count++;
+            tail = tail->next;
+            curr = curr->next;
+        }
+        return head;
+    }
+};
 };
