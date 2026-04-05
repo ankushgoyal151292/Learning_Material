@@ -23,11 +23,11 @@ class Solution {
   // TC - O(n)
       Node *insertAtEnd(Node *head, int x) {
         Node *temp = head;
-        if(!temp) return temp;
+        Node *newNode = new Node(x);
+        if(!temp) return newNode;
         while(temp->next != nullptr){
             temp = temp->next;
         }
-        Node *newNode = new Node(x);
         temp->next = newNode;
         return head;
     }
