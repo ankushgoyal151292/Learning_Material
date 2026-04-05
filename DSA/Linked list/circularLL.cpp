@@ -22,4 +22,19 @@ class Solution {
         head = newNode;
         return head;
     }
+
+    Node* insert_at_end(Node* head, int x) {
+        Node *temp = head;
+        if(!head) return head;
+        while(temp->next != head){
+            temp = temp->next;
+        }
+        Node *tail = temp;
+        Node *newNode = new Node();
+        newNode->data = x;
+        tail->next = newNode;
+        newNode->next = head;
+        tail = newNode;
+        return head;
+    }
 };
