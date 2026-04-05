@@ -107,4 +107,17 @@ class Solution {
       }
       return head;
     }
+
+      // TC- O(n)
+     Node* reverseList(Node* head) {
+        Node *temp = head, *prev = nullptr;
+        if(!head) return head;
+        while(temp != nullptr){
+            Node *tail = temp->next;
+            temp->next = prev;
+            prev = temp;
+            temp = tail;
+        }
+        return prev;
+    }
 };
