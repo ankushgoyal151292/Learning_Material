@@ -1,12 +1,12 @@
 /*
 Definition of singly linked list:
-class ListNode{
+class Node{
   public:
     int data;
-    ListNode *next;
-    ListNode() : data(0), next(nullptr) {}
-    ListNode(int x) : data(x), next(nullptr) {}
-    ListNode(int x, ListNode *next) : data(x), next(next) {}
+    Node *next;
+    Node() : data(0), next(nullptr) {}
+    Node(int x) : data(x), next(nullptr) {}
+    Node(int x, Node *next) : data(x), next(next) {}
 };
 */
 
@@ -14,8 +14,8 @@ class Solution {
     public:
     // TC - O(1)
     //SC - O(1)
-        ListNode* insertAtHead(ListNode* &head, int X) {
-            ListNode *temp = new ListNode(X, head);
+        Node* insertAtHead(Node* &head, int X) {
+            Node *temp = new Node(X, head);
             head = temp;
             return head;
         }
