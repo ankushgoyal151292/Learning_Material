@@ -63,6 +63,8 @@ class Solution {
             count++;
             temp = temp->next;
         }
+         // Insertion at the end and st the begining can be done after iteration the while list
+         // becasue we dont know the tail pointer
         // At the end
         if(temp->next == head){
             newNode->next = temp->next;
