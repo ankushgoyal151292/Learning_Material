@@ -38,6 +38,11 @@ class Solution {
         return head;
     }
 
+
+    // Idea: (Insertion / Deletion)
+    // 1. Check for the first node
+    // 2. Check for the middle node
+    // 3. Check for the end node
    Node* insertNodeAtPos(Node* head, int pos, int x) {
         Node *temp = head;
         int count = 1;
@@ -76,4 +81,36 @@ class Solution {
         return head;
         
     }
+
+    // Deletion at the end and at the begining can be done after iteration the while list
+   // becasue we dont know the tail pointer
+    Node* deleteNode(Node* head, int key) {
+        Node *temp = head, *prev = nullptr;
+        if(!temp) return temp;
+        bool isFirst = false;
+        if(temp->data == key){
+            isFirst = true;
+        }
+        while(temp->next != head){
+            prev = temp;
+            temp = temp->next;
+            if(temp->data == key){
+                prev->next = temp->next;
+                delete temp;
+                return head;
+            }
+        }
+        if(temp->next == head){
+            if(temp->data == key){
+                prev->next = temp->next;
+                delete temp;
+            }
+            else if(isFirst){
+                Node *delnode = head;
+                temp->next = delnode->next;
+                head = head->next;
+                delete delnode;
+            }
+        }
+        return head;
 };
